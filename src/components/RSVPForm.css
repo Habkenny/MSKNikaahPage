@@ -1,0 +1,535 @@
+.rsvp-section {
+  padding: 5rem 0;
+  background:
+    radial-gradient(
+      circle at 20% 50%,
+      rgba(15, 81, 50, 0.08) 0%,
+      transparent 50%
+    ),
+    radial-gradient(
+      circle at 80% 80%,
+      rgba(201, 162, 77, 0.12) 0%,
+      transparent 50%
+    ),
+    linear-gradient(
+      135deg,
+      rgba(15, 81, 50, 0.03) 0%,
+      rgba(201, 162, 77, 0.05) 100%
+    );
+  position: relative;
+  overflow: hidden;
+}
+
+/* Decorative background blob - top right corner */
+.rsvp-section::before {
+  content: "";
+  position: absolute;
+  top: -50%;
+  right: -10%;
+  width: 500px;
+  height: 500px;
+  background: radial-gradient(
+    circle,
+    rgba(15, 81, 50, 0.1) 0%,
+    transparent 70%
+  );
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+/* Decorative background blob - bottom left corner */
+.rsvp-section::after {
+  content: "";
+  position: absolute;
+  bottom: -30%;
+  left: -5%;
+  width: 400px;
+  height: 400px;
+  background: radial-gradient(
+    circle,
+    rgba(201, 162, 77, 0.12) 0%,
+    transparent 70%
+  );
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.rsvp-header {
+  text-align: center;
+  margin-bottom: 3rem;
+  position: relative;
+  z-index: 1;
+}
+
+/* Decorative SVG ornament in header */
+.rsvp-ornament {
+  margin: 0 auto 2rem;
+  display: flex;
+  justify-content: center;
+}
+
+/* Divider line with heart icon between title and intro text */
+.title-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  margin: 1.5rem auto;
+  box-shadow:
+    0 10px 40px rgba(0, 0, 0, 0.08),
+    0 2px 8px rgba(15, 81, 50, 0.12);
+  border: 1px solid rgba(15, 81, 50, 0.12);
+  position: relative;
+  z-index: 1;
+}
+
+.radio-group {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.title-divider span {
+  flex: 1;
+  height: 2px;
+  background: linear-gradient(
+    to right,
+    transparent,
+    var(--accent),
+    transparent
+  );
+}
+
+.title-divider svg {
+  flex-shrink: 0;
+  filter: drop-shadow(0 2px 4px rgba(15, 81, 50, 0.3));
+}
+
+.rsvp-intro {
+  font-size: 1.2rem;
+  color: var(--muted);
+  max-width: 700px;
+  margin: 1.5rem auto 0;
+  line-height: 1.8;
+}
+
+/* Deadline callout box - Draws attention to RSVP deadline */
+.rsvp-deadline {
+  font-size: 1rem;
+  color: var(--accent);
+  margin-top: 1.5rem;
+  padding: 1rem 1.8rem;
+  background: linear-gradient(
+    135deg,
+    rgba(15, 81, 50, 0.08) 0%,
+    rgba(201, 162, 77, 0.06) 100%
+  );
+  border-left: 4px solid var(--accent);
+  border-radius: 12px;
+  max-width: 700px;
+  margin-left: auto;
+  margin-right: auto;
+  display: inline-block;
+  box-shadow: 0 4px 16px rgba(15, 81, 50, 0.08);
+  transition: all 0.3s ease;
+}
+
+.rsvp-deadline:hover {
+  box-shadow: 0 6px 24px rgba(15, 81, 50, 0.12);
+  transform: translateX(4px);
+}
+
+/* =========================================
+   FORM FIELDS - Inputs, Labels & Styling
+   ========================================= */
+
+.form-group label {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 600;
+  font-size: 1.05rem;
+  color: var(--text);
+  margin-bottom: 0.75rem;
+}
+
+/* Icon displayed next to each form label */
+.field-icon {
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+  color: var(--accent);
+}
+
+/* Shared styles for text inputs and textareas */
+.form-input,
+.form-textarea {
+  width: 100%;
+  padding: 0.95rem 1.25rem;
+  font-size: 1.05rem;
+  font-family: inherit;
+  border: 2px solid #e8e8e8;
+  border-radius: 12px;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  background: #fafafa;
+}
+
+.form-input:hover,
+.form-textarea:hover {
+  border-color: var(--accent-light);
+  background: #f5f5f5;
+}
+
+.form-input:focus,
+.form-textarea:focus {
+  outline: none;
+  border-color: var(--accent);
+  background: white;
+  box-shadow: 0 0 0 4px rgba(15, 81, 50, 0.12);
+  transform: translateY(-1px);
+}
+
+.form-textarea {
+  resize: vertical;
+  min-height: 120px;
+  border-radius: 14px;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  border: 2px solid #e8e8e8;
+  position: relative;
+  overflow: hidden;
+}
+
+.radio-label::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 2px;
+  height: 22px;
+  cursor: pointer;
+  accent-color: var(--accent);
+  position: relative;
+  z-index: 1;
+}
+
+.radio-label input[type="radio"]:checked ~ .radio-text {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.radio-label:has(input[type="radio"]:checked) {
+  background: white;
+  border-color: var(--accent);
+  box-shadow:
+    0 8px 20px rgba(15, 81, 50, 0.15),
+    0 0 0 1px rgba(15, 81, 50, 0.1);
+}
+
+.radio-label:has(input[type="radio"]:checked)::before {
+  width: 100%;
+  background: linear-gradient(
+    90deg,
+    rgba(15, 81, 50, 0.08),
+    rgba(201, 162, 77, 0.1)
+  );
+}
+
+.submit-btn {
+  background: linear-gradient(
+    135deg,
+    var(--accent) 0%,
+    var(--accent-light) 100%
+  );
+  color: white;
+  border: none;
+  padding: 1.1rem 2rem;
+  font-size: 1.15rem;
+  font-weight: 600;
+  margin-top: 1.5rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  box-shadow:
+    0 4px 15px rgba(15, 81, 50, 0.3),
+    0 2px 4px rgba(0, 0, 0, 0.1);
+  transition: all 0.3s ease;
+}
+
+.submit-btn:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    0 10px 40px rgba(0, 0, 0, 0.08),
+    0 2px 8px rgba(201, 162, 77, 0.25);
+  border: 1px solid rgba(15, 81, 50, 0.2);
+  position: relative;
+  z-index: 1;
+}
+
+/* =========================================
+   SUCCESS MESSAGE - Post-submission feedback
+   ========================================= */
+
+/* Wrapper for success icon with gradient text */
+.success-icon-wrapper {
+  position: relative;
+  display: inline-block;
+  background: linear-gradient(
+    135deg,
+    var(--accent) 0%,
+    var(--accent-light) 100%
+  );
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-bottom: 1.5rem;
+}
+
+/* Animated confetti emojis */
+.success-confetti {
+  position: absolute;
+  top: -10px;
+  left: 50%;
+  position: relative;
+  z-index: 1;
+}
+
+/* Required field asterisk */
+.required {
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.signature {
+  font-family: "Playfair Display", serif;
+  font-size: 1.4rem;
+  font-style: italic;
+  background: linear-gradient(
+    135deg,
+    var(--accent) 0%,
+    var(--accent-light) 100%
+  );
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  font-weight: 600;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.1));
+}
+
+.radio-label:hover {
+  background: #f5f5f5;
+  border-color: var(--accent-light);
+}
+
+/* Radio input styling */
+.radio-label input[type="radio"] {
+  margin-top: 0.25rem;
+  margin-right: 1rem;
+  width: 20px;
+  height: 20px;
+  cursor: pointer;
+  accent-color: var(--accent);
+}
+
+.field-hint {
+  display: block;
+  font-size: 0.85rem;
+  color: var(--muted);
+  margin-top: 0.5rem;
+  font-style: italic;
+}
+
+/* Container for each numbered form section (1, 2, 3) */
+.form-section {
+  background: rgba(255, 255, 255, 0.6);
+  border: 1px solid rgba(15, 81, 50, 0.1);
+  padding: 2rem;
+  border-radius: 16px;
+  margin-bottom: 2rem;
+}
+
+.section-header {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.section-number {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: linear-gradient(
+    135deg,
+    var(--accent) 0%,
+    var(--accent-light) 100%
+  );
+  color: white;
+  font-weight: 700;
+  font-size: 1.2rem;
+  flex-shrink: 0;
+}
+
+.section-title-small {
+  font-size: 1.3rem;
+  color: var(--text);
+  margin: 0;
+  font-weight: 600;
+  background: linear-gradient(
+    135deg,
+    var(--accent) 0%,
+    var(--accent-light) 100%
+  );
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.radio-label input[type="radio"]:checked ~ .radio-text {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.radio-label:has(input[type="radio"]:checked) {
+  background: rgba(15, 81, 50, 0.08);
+  border-color: var(--accent);
+}
+
+.radio-text {
+  flex: 1;
+  font-size: 1rem;
+  color: var(--text);
+  line-height: 1.5;
+}
+
+.submit-btn {
+  width: 100%;
+  padding: 1rem 2rem;
+  font-size: 1.1rem;
+  margin-top: 1rem;
+  cursor: pointer;
+}
+
+/* Main success message card - Shown after successful form submission */
+.success-message {
+  max-width: 600px;
+  margin: 0 auto;
+  text-align: center;
+  padding: 4rem 2rem;
+  background: rgba(255, 248, 238, 0.95);
+  border-radius: 20px;
+  box-shadow: 0 12px 32px rgba(15, 81, 50, 0.12);
+  border: 1px solid rgba(15, 81, 50, 0.12);
+}
+
+.success-message svg {
+  margin: 0 auto 1.5rem;
+}
+
+/* Success message heading - With gradient and guest name personalization */
+.success-message h3 {
+  font-size: 2rem;
+  background: linear-gradient(
+    135deg,
+    var(--accent) 0%,
+    var(--accent-light) 100%
+  );
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-bottom: 1rem;
+  margin-top: 0;
+}
+
+.success-message p {
+  font-size: 1.1rem;
+  color: var(--muted);
+  margin-bottom: 1rem;
+}
+
+/* Secondary message with Islamic blessing */
+.success-secondary {
+  font-size: 1rem;
+  color: var(--accent);
+  font-weight: 500;
+  font-style: italic;
+}
+
+/* =========================================
+   FOOTER & CLOSING MESSAGES
+   ========================================= */
+
+/* Footer section with closing message and signature */
+.rsvp-footer {
+  text-align: center;
+  margin-top: 3rem;
+  color: var(--muted);
+}
+
+.rsvp-footer p {
+  font-size: 1rem;
+  margin-bottom: 0.5rem;
+}
+
+.signature {
+  font-family: "Playfair Display", serif;
+  font-size: 1.2rem;
+  font-style: italic;
+  color: var(--accent);
+  font-weight: 600;
+}
+
+@media (max-width: 768px) {
+  /* Responsive adjustments for tablets and smaller screens */
+
+  .rsvp-section {
+    padding: 3rem 0;
+  }
+
+  .rsvp-form {
+    padding: 2rem 1.5rem;
+  }
+
+  .rsvp-intro {
+    font-size: 1rem;
+  }
+
+  .rsvp-deadline {
+    font-size: 0.95rem;
+    padding: 0.75rem 1.25rem;
+  }
+
+  .success-message {
+    padding: 3rem 1.5rem;
+  }
+
+  .success-message h3 {
+    font-size: 1.5rem;
+  }
+
+  .form-section {
+    padding: 1.5rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .section-header {
+    margin-bottom: 1.25rem;
+  }
+
+  .section-number {
+    width: 36px;
+    height: 36px;
+    font-size: 1rem;
+  }
+
+  .section-title-small {
+    font-size: 1.1rem;
+  }
+}

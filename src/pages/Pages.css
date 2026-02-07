@@ -1,0 +1,391 @@
+.story-section {
+  padding: 5rem 0;
+  position: relative;
+  overflow: hidden;
+}
+
+.story-section::before {
+  content: "";
+  position: absolute;
+  top: -30%;
+  right: -10%;
+  width: 450px;
+  height: 450px;
+  background: radial-gradient(
+    circle,
+    rgba(15, 81, 50, 0.08) 0%,
+    transparent 70%
+  );
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.story-section::after {
+  content: "";
+  position: absolute;
+  bottom: -20%;
+  left: -10%;
+  width: 380px;
+  height: 380px;
+  background: radial-gradient(
+    circle,
+    rgba(201, 162, 77, 0.1) 0%,
+    transparent 70%
+  );
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.story-header {
+  text-align: center;
+  margin-bottom: 4rem;
+  position: relative;
+  z-index: 1;
+}
+
+.story-eyebrow {
+  font-size: 1rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  background: linear-gradient(
+    135deg,
+    var(--accent) 0%,
+    var(--accent-light) 100%
+  );
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-bottom: 1rem;
+  display: inline-block;
+}
+
+.story-title {
+  font-size: 3.3rem;
+  margin-bottom: 1rem;
+  color: var(--text);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+.story-subtitle {
+  font-size: 1.2rem;
+  color: var(--muted);
+  max-width: 650px;
+  margin: 0 auto;
+  line-height: 1.8;
+}
+
+.story-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 2rem;
+  position: relative;
+  z-index: 1;
+}
+
+.story-card {
+  background: linear-gradient(
+    135deg,
+    #ffffff 0%,
+    rgba(255, 248, 238, 0.4) 100%
+  );
+  padding: 2.5rem;
+  border-radius: 20px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.1);
+  border: 1.5px solid rgba(15, 81, 50, 0.12);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.story-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 18px 48px rgba(15, 81, 50, 0.18);
+  border-color: rgba(15, 81, 50, 0.2);
+}
+
+.story-card h3 {
+  font-size: 1.55rem;
+  margin-bottom: 0.75rem;
+  color: var(--text);
+}
+
+.story-card p {
+  color: var(--muted);
+  line-height: 1.7;
+  font-size: 1.05rem;
+}
+
+.story-icon {
+  font-size: 2.2rem;
+  margin-bottom: 1rem;
+}
+
+.story-quote {
+  margin-top: 3rem;
+  text-align: center;
+  background: linear-gradient(
+    135deg,
+    rgba(15, 81, 50, 0.08) 0%,
+    rgba(201, 162, 77, 0.1) 100%
+  );
+  padding: 2rem 2.5rem;
+  border-radius: 16px;
+  border: 1px solid rgba(15, 81, 50, 0.12);
+  position: relative;
+  z-index: 1;
+}
+
+.story-quote p {
+  font-size: 1.2rem;
+  color: var(--text);
+  font-style: italic;
+}
+
+.rsvp-page {
+  padding-top: 4rem;
+}
+
+.rsvp-page-header {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+/* =========================================
+   WISHLIST PAGE STYLES
+   ========================================= */
+
+/* Wishlist grid layout - 4 columns with responsive wrap */
+.wishlist-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 2.5rem;
+  position: relative;
+  z-index: 1;
+  margin-bottom: 4rem;
+}
+
+/* Individual wishlist category card */
+.wishlist-card {
+  background: white;
+  padding: 2.5rem;
+  border-radius: 20px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.08);
+  border: 1px solid rgba(15, 81, 50, 0.08);
+  transition: all 0.3s ease;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+.wishlist-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 16px 48px rgba(15, 81, 50, 0.15);
+  border-color: rgba(15, 81, 50, 0.15);
+}
+
+/* Large emoji icon for each category */
+.wishlist-icon {
+  font-size: 3rem;
+  margin-bottom: 1rem;
+  display: inline-block;
+  animation: float 3s ease-in-out infinite;
+}
+
+/* Category title with gradient */
+.wishlist-title {
+  font-size: 1.55rem;
+  margin-bottom: 1rem;
+  color: var(--text);
+  font-weight: 700;
+  background: linear-gradient(
+    135deg,
+    var(--accent) 0%,
+    var(--accent-light) 100%
+  );
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Description text for each category */
+.wishlist-description {
+  color: var(--muted);
+  line-height: 1.7;
+  margin-bottom: 1.5rem;
+  flex-grow: 1;
+  font-size: 1.05rem;
+}
+
+/* Hidden list of example items */
+.wishlist-items {
+  margin-bottom: 1rem;
+  background: rgba(15, 81, 50, 0.04);
+  padding: 1rem;
+  border-radius: 12px;
+  border-left: 4px solid var(--accent-light);
+}
+
+/* Item list styling */
+.items-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.items-list li {
+  color: var(--text);
+  font-size: 0.95rem;
+  padding-left: 1.5rem;
+  position: relative;
+}
+
+/* Bullet point for list items */
+.items-list li::before {
+  content: "✓";
+  position: absolute;
+  left: 0;
+  color: var(--accent);
+  font-weight: 700;
+}
+
+/* Expand/collapse toggle button */
+.expand-button {
+  background: white;
+  color: var(--accent);
+  border: 2px solid var(--accent);
+  padding: 0.7rem 1.5rem;
+  border-radius: 10px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  margin-bottom: 1rem;
+}
+
+.expand-button:hover {
+  background: rgba(15, 81, 50, 0.08);
+  box-shadow: 0 4px 12px rgba(15, 81, 50, 0.15);
+}
+
+.expand-button:active {
+  transform: scale(0.98);
+}
+
+/* Primary action button - Links to registry */
+.wishlist-button {
+  background: linear-gradient(
+    135deg,
+    var(--accent) 0%,
+    var(--accent-light) 100%
+  );
+  color: white;
+  padding: 1rem 1.5rem;
+  border-radius: 12px;
+  font-weight: 600;
+  font-size: 1rem;
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  box-shadow: 0 8px 20px rgba(15, 81, 50, 0.25);
+  transition: all 0.3s ease;
+  cursor: pointer;
+  text-align: center;
+}
+
+.wishlist-button:hover {
+  box-shadow: 0 12px 32px rgba(15, 81, 50, 0.35);
+  transform: translateY(-2px);
+}
+
+/* Wishlist footer with closing message */
+.wishlist-footer {
+  background: linear-gradient(
+    135deg,
+    rgba(15, 81, 50, 0.05) 0%,
+    rgba(201, 162, 77, 0.08) 100%
+  );
+  padding: 3rem 2.5rem;
+  border-radius: 20px;
+  text-align: center;
+  border: 1px solid rgba(15, 81, 50, 0.1);
+  position: relative;
+  z-index: 1;
+}
+
+.footer-title {
+  font-size: 2rem;
+  margin-bottom: 1rem;
+  background: linear-gradient(
+    135deg,
+    var(--accent) 0%,
+    var(--accent-light) 100%
+  );
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  font-weight: 700;
+}
+
+.footer-text {
+  font-size: 1.1rem;
+  color: var(--text);
+  line-height: 1.8;
+  margin-bottom: 1.5rem;
+  max-width: 700px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.footer-signature {
+  font-family: "Playfair Display", serif;
+  font-size: 1.3rem;
+  font-style: italic;
+  color: var(--accent);
+  font-weight: 600;
+  margin: 0;
+}
+
+@media (max-width: 768px) {
+  .story-title {
+    font-size: 2.4rem;
+  }
+
+  .story-card {
+    padding: 2rem;
+  }
+
+  .wishlist-grid {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  .wishlist-card {
+    padding: 1.5rem;
+  }
+
+  .wishlist-title {
+    font-size: 1.35rem;
+  }
+
+  .wishlist-icon {
+    font-size: 2.5rem;
+  }
+
+  .wishlist-footer {
+    padding: 2rem 1.5rem;
+  }
+
+  .footer-title {
+    font-size: 1.6rem;
+  }
+
+  .footer-text {
+    font-size: 1rem;
+  }
+}

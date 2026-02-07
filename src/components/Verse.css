@@ -1,0 +1,146 @@
+.verse-section {
+  padding: 4rem 0;
+  position: relative;
+  overflow: hidden;
+}
+
+.verse-section::before {
+  content: "";
+  position: absolute;
+  top: -30%;
+  left: -10%;
+  width: 400px;
+  height: 400px;
+  background: radial-gradient(
+    circle,
+    rgba(15, 81, 50, 0.08) 0%,
+    transparent 70%
+  );
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.verse-section::after {
+  content: "";
+  position: absolute;
+  bottom: -20%;
+  right: -5%;
+  width: 350px;
+  height: 350px;
+  background: radial-gradient(
+    circle,
+    rgba(201, 162, 77, 0.1) 0%,
+    transparent 70%
+  );
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.verse-card {
+  background: linear-gradient(
+    135deg,
+    rgba(15, 81, 50, 0.95) 0%,
+    rgba(201, 162, 77, 0.95) 100%
+  );
+  padding: 3.5rem 3rem;
+  border-radius: 24px;
+  text-align: center;
+  color: white;
+  box-shadow: 0 16px 48px rgba(15, 81, 50, 0.3);
+  position: relative;
+  z-index: 1;
+  border: 2px solid rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(10px);
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.verse-icon {
+  font-size: 3.2rem;
+  margin-bottom: 2rem;
+  display: inline-block;
+  animation: float 4s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+.verse-arabic {
+  margin-bottom: 2rem;
+}
+
+.verse-arabic p {
+  font-size: 1.75rem;
+  line-height: 2.2;
+  font-weight: 500;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  direction: rtl;
+}
+
+.verse-transliteration {
+  margin-bottom: 2rem;
+  padding: 1.5rem 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.3);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.verse-transliteration p {
+  font-size: 1.2rem;
+  font-style: italic;
+  line-height: 1.8;
+  opacity: 0.95;
+}
+
+.verse-translation {
+  margin-top: 2rem;
+}
+
+.verse-translation p {
+  font-size: 1.35rem;
+  line-height: 1.8;
+  margin-bottom: 1rem;
+  font-weight: 400;
+}
+
+.verse-translation cite {
+  font-size: 1.05rem;
+  font-weight: 600;
+  font-style: italic;
+  opacity: 0.9;
+  display: block;
+  margin-top: 1rem;
+}
+
+@media (max-width: 768px) {
+  .verse-section {
+    padding: 3rem 0;
+  }
+
+  .verse-card {
+    padding: 2.5rem 1.5rem;
+  }
+
+  .verse-arabic p {
+    font-size: 1.3rem;
+    line-height: 2;
+  }
+
+  .verse-transliteration p {
+    font-size: 1rem;
+  }
+
+  .verse-translation p {
+    font-size: 1.05rem;
+  }
+
+  .verse-icon {
+    font-size: 2.5rem;
+  }
+}
